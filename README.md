@@ -6,7 +6,7 @@ subtracts and computes AND, OR and XOR one bit at a time. Its short
 attention window lets us check every possible next decision and prove
 correctness for inputs of any positive width.
 
-Nenad Mićić · [ORCID](https://orcid.org/0009-0005-6816-8621) · [Citation](citation.md) · [Apache-2.0](LICENSE)
+Nenad Mićić · [ORCID](https://orcid.org/0009-0005-6816-8621) · [Citation](citation.md) · [DOI](https://doi.org/10.5281/zenodo.25692137) · [Apache-2.0](LICENSE)
 
 [Weight mutations](#weight-mutations) · [Coordinate transformations](#coordinate-transformations) · [Try it](#try-it) · [How the proof works](docs/CERTIFICATE.md) · [FPGA implementation](ports/fpga/README.md)
 
