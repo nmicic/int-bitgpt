@@ -1,0 +1,7 @@
+build/
+archive/
+*.o
+*.dSYM/
+.DS_Store
+
+__pycache__/

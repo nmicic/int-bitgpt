@@ -1,0 +1,15 @@
+{
+  "_comment": "Canonical identity of the F1 packed model image. Tracked and reviewed: this file is the pin, not a build output. tools/check_image.py fails closed against it, and the F2 gate generates the device header (image_bytes, image_sha256, fingerprint) from it for PROTOCOL.md's MODEL_END checks 2, 3 and 5, and its MODEL_END arm simulates and routes the comparator that consumes it (F2_FIT.md). If the packer's output changes for any reason, this file changes with it in the same reviewed commit. See IMAGE.md.",
+  "model_id": "int-bitgpt-alu-d32-relu-s1337-v1",
+  "format_version": 1,
+  "header_bytes": 448,
+  "image_bytes": 27312,
+  "image_sha256": "a0bca87164128dfa8f4a541fcc07c8330e91a5ef3efdd57439b46191e21a0e2b",
+  "payload_sha256": "82d02d5d77c5b989c34991bb1ed42df8cb035c71ea93f9e979813ada893298af",
+  "fingerprint": "85a1925897161e9b",
+  "section_count": 19,
+  "canonical_bytes": 54816,
+  "canonical_sha256": "3ecea1e689fbc91ccc6bba05930451ee220678d93a00e6e71132566d4d98e2fb",
+  "canonical_betas_bytes": 104,
+  "canonical_betas_sha256": "59f9c838d47836b15ced0593b0709479fd37188fd707f367ffa7ac0a5b0cbb2e"
+}

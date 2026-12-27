@@ -1,0 +1,60 @@
+name: check
+
+# The host-side checks only: source hashes, the parameter counts, the
+# deterministic battery, both checkpoints, the two experiments, the model image, the
+# protocol host's board-free self-test and the documentation's links.
+#
+# The FPGA gates (make f2-gate, f2-gate-ecp5, f6-gate and the three tampers)
+# are deliberately absent: they need Verilator, Yosys, nextpnr-ice40/ecp5 and
+# the IceStorm/Trellis packers, and they assert against pinned tool versions
+# that no runner image supplies.  They stay a local, clean-tree obligation
+# described in CONTRIBUTING.md.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: host checks on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Record the toolchain
+        run: |
+          cc --version
+          make --version
+          python3 --version
+
+      - name: Verify the two checkpoints, result tables and counterexamples
+        run: make check-full
+
+      - name: Replay readout edits, battery follow-up and coordinate changes
+        if: matrix.os == 'ubuntu-latest'
+        run: make replay
+
+      - name: Pack and independently validate the model image
+        run: make image-check
+
+      - name: Protocol host self-test (no board)
+        run: make f7-selftest
+
+      - name: Documentation links
+        run: make links-check

@@ -1,0 +1,30 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{c,h,cpp,sv,vh,py}]
+indent_style = space
+indent_size = 4
+
+[Makefile]
+indent_style = tab
+
+# Byte-pinned generated input: the F6 gate hashes this file, and one of its
+# lines carries trailing whitespace that is part of the pinned bytes.  An
+# editor that tidies it breaks the gate.
+[ports/fpga/tools/fpga_vectors.c]
+trim_trailing_whitespace = false
+
+# Hash-pinned results tables, stored with CRLF line endings.
+[experiments/mutations/results/{single,single-confirm}.csv]
+end_of_line = crlf
+
+# Board logs, kept byte for byte: the loader's progress lines contain bare CRs.
+[ports/fpga/evidence/**]
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = false

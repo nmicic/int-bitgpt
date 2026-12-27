@@ -1,0 +1,44 @@
+Int-BitGPT
+Copyright (c) 2026 Nenad Mićić
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use this work except in compliance with the License.  A copy of the License
+is in the LICENSE file at the root of this repository, and is also available
+at http://www.apache.org/licenses/LICENSE-2.0.  Files that carry no SPDX
+header are also licensed under Apache-2.0.
+
+Parts of the FPGA port under ports/fpga/ come from the maintainer's separate
+int-llm-verilog repository, which is Apache-2.0 licensed, at tag v0.1.0,
+commit ceb9ac5c0cdb83f0969fae1be80584ed2df3960d
+(https://github.com/nmicic/int-llm-verilog).  The files were taken from the
+original working commit 24a983d8fe3c3e14a053ccc8456616711bc7e44c, which
+predates the public export; the donor files are identical at both commits.
+ports/fpga/PROVENANCE.md records the donor path, the SHA-256 and the use of
+each one, and the gate in ports/fpga/tools/f2_gate.py re-checks those hashes
+against the working tree before it will build or assert anything.
+
+Copied byte for byte (local path <- donor path):
+
+  ports/fpga/rtl/donor/limb_mul16.sv           <- rtl/common/limb_mul16.sv
+  ports/fpga/rtl/donor/limb_scratch_ram.sv     <- rtl/common/limb_scratch_ram.sv
+  ports/fpga/rtl/donor/reciprocal_divider.sv   <- rtl/common/reciprocal_divider.sv
+  ports/fpga/rtl/donor/wide_register_file.sv   <- rtl/common/wide_register_file.sv
+  ports/fpga/rtl/donor/reset_synchronizer.sv   <- rtl/ice40/reset_synchronizer.sv
+  ports/fpga/constraints/icebreaker-v1.1a.pcf  <- constraints/icebreaker-v1.1a.pcf
+
+Forked and modified here, with the post-copy diff recorded
+in ports/fpga/PROVENANCE.md:
+
+  ports/fpga/rtl/bitgpt_wide_mul_serial.sv       <- rtl/common/wide_mul_serial.sv
+  ports/fpga/rtl/bitgpt_nonlinear_controller.sv  <- rtl/common/fixed_math_engine.sv
+
+ports/fpga/rtl/bitgpt_signed_divider.sv adapts parts of the donor's
+rtl/common/reciprocal_divider.sv.
+
+The integer forward pass and model come from the author’s earlier BitGPT work.
+The fixed-point library originates in int-llm. See PROVENANCE.md for details.
+
+The author's arithmetic checkpoints, experiment sources and result tables
+in models/ and experiments/ are part of Int-BitGPT. Source and data origins
+are documented in PROVENANCE.md. The shared include/fp_math.h retains its
+original Apache-2.0 notice.

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "model_id": "int-bitgpt-alu-d32-relu-s1337-v1",
+  "artifact": "models/alu_d32_relu_s1337.h",
+  "artifact_sha256": "7688e3025c5de2bafe9173cabbb45256d5f71e75c5aa6d7b702747f25255f8da",
+  "architecture": {
+    "d_model": 32,
+    "layers": 3,
+    "heads": 2,
+    "window_tokens": 6,
+    "significance_modulus": 4,
+    "activation": "relu",
+    "vocabulary": 17
+  },
+  "parameters": 39584,
+  "ternary_weights": 37408,
+  "reference_arithmetic": "Q16.48",
+  "operations": ["and", "or", "xor", "add", "sub"],
+  "model_fingerprint_fnv1a64": "85a1925897161e9b",
+  "battery": {
+    "trials_per_operation_and_width": 100,
+    "output_fnv1a64": "67075bf733e8e838"
+  },
+  "certificate": {
+    "scope": "all five operations for every positive bit width under the verifier's stream semantics",
+    "verdict": "PASS"
+  }
+}
+

@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "Please include https://github.com/nmicic/int-bitgpt when citing this release."
+type: software
+title: "Int-BitGPT"
+repository-code: "https://github.com/nmicic/int-bitgpt"
+url: "https://github.com/nmicic/int-bitgpt/tree/v0.1.0"
+authors:
+  - family-names: "Mićić"
+    given-names: "Nenad"
+    orcid: "https://orcid.org/0009-0005-6816-8621"
+version: "0.1.0"
+date-released: "2026-12-27"
+license: Apache-2.0
+abstract: >-
+  Int-BitGPT includes two trained 39,584-parameter transformers that compute
+  AND, OR, XOR, addition and subtraction one bit at a time using Q16.48
+  integer arithmetic. For each checkpoint, a C verifier checks 121,508 cases.
+  Local attention and induction extend those checks to valid bit streams of
+  any positive width. On the GELU checkpoint, all 74,816 single changes to
+  ternary weights preserved correctness. In a separate study of sign changes
+  in twelve output weights, a 240-case test suite missed 17 of the 18 failing
+  four-weight edits. The release includes the trained weights, inference and
+  verification code, experiments on weight and coordinate changes, and a
+  SystemVerilog implementation of the ReLU checkpoint with recorded tests
+  on an Icepi Zero FPGA.
+keywords:
+  - fixed-point arithmetic
+  - integer inference
+  - integer-only
+  - integer-only inference
+  - Q16.48
+  - ternary weights
+  - model verification
+  - transformer verification
+  - bit-serial arithmetic
+  - weight mutations
+  - coordinate transformations
+  - FPGA
+  - SystemVerilog
+  - reproducibility
+references:
+  - type: software
+    title: "Integer-only training of MicroGPT and inference with TinyLlama in C using Q16.48 arithmetic (int-llm)"
+    repository-code: "https://github.com/nmicic/int-llm"
+    doi: "10.5281/zenodo.25017356"
+    authors:
+      - family-names: "Mićić"
+        given-names: "Nenad"
+        orcid: "https://orcid.org/0009-0005-6816-8621"
+    scope: "Source of the fixed-point mathematics library."
+  - type: software
+    title: "Fixed-point MicroGPT in SystemVerilog (int-llm-verilog)"
+    repository-code: "https://github.com/nmicic/int-llm-verilog"
+    doi: "10.5281/zenodo.25017313"
+    authors:
+      - family-names: "Mićić"
+        given-names: "Nenad"
+        orcid: "https://orcid.org/0009-0005-6816-8621"
+    scope: "Source of the FPGA modules and board constraints identified in the hardware provenance."

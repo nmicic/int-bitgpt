@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Nenad Mićić
+# Icepi Zero (cheyao/icepi-zero), LFE5U-25F CABGA256.  Sites from the upstream
+# v1.3 LPF; the board revision has not been read off the PCB.  Only the pins the
+# two Icepi tops use (usb_rx belongs to bitgpt_model_end_icepi_top alone; nextpnr
+# only warns about an unmatched constraint).  LEDs are active-high (external
+# pull-down).
+LOCATE COMP "clk" SITE "M1";
+IOBUF PORT "clk" IO_TYPE=LVCMOS33 PULLMODE=NONE;
+FREQUENCY PORT "clk" 50 MHZ;
+
+# FPGA transmits to the FT231X (the bridge's RXD) on K15; the bridge transmits
+# to the FPGA on K16.
+LOCATE COMP "usb_tx" SITE "K15";
+IOBUF PORT "usb_tx" IO_TYPE=LVCMOS33 PULLMODE=UP DRIVE=4;
+LOCATE COMP "usb_rx" SITE "K16";
+IOBUF PORT "usb_rx" IO_TYPE=LVCMOS33 PULLMODE=UP;
+
+LOCATE COMP "led[0]" SITE "E13";
+IOBUF PORT "led[0]" IO_TYPE=LVCMOS33 PULLMODE=DOWN DRIVE=4;
+LOCATE COMP "led[1]" SITE "D14";
+IOBUF PORT "led[1]" IO_TYPE=LVCMOS33 PULLMODE=DOWN DRIVE=4;
+LOCATE COMP "led[2]" SITE "E12";
+IOBUF PORT "led[2]" IO_TYPE=LVCMOS33 PULLMODE=DOWN DRIVE=4;
+LOCATE COMP "led[3]" SITE "C13";
+IOBUF PORT "led[3]" IO_TYPE=LVCMOS33 PULLMODE=DOWN DRIVE=4;
+LOCATE COMP "led[4]" SITE "D13";
+IOBUF PORT "led[4]" IO_TYPE=LVCMOS33 PULLMODE=DOWN DRIVE=4;

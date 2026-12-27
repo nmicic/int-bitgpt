@@ -1,0 +1,185 @@
+using ICEPI_PORT=/dev/cu.usbserial-XXXX
+mkdir -p build/development/f7
+set -o pipefail; openFPGALoader -b icepi-zero --detect 2>&1 \
+		| tee build/development/f7/detect.log
+empty
+Jtag probe limited to 3MHz
+Jtag frequency : requested 6000000Hz -> real 3000000Hz
+ret 0
+index 0:
+	idcode 0x41111043
+	manufacturer lattice
+	family ECP5
+	model  LFE5U-25
+	irlength 8
+shasum -a 256 build/development/f6/route-seed1-a.bit | grep -q '^f29f1cf20d66ff6f9f52f695ccf9264c4934433dc41f096bf2beb3b97d3f2a23 ' \
+		|| { echo "F7_SILICON=FAIL failing=bitstream"; exit 1; }
+openFPGALoader -b icepi-zero build/development/f6/route-seed1-a.bit
+empty
+Jtag probe limited to 3MHz
+Jtag frequency : requested 6000000Hz -> real 3000000Hz
+ret 0
+Open file: DONE
+b3bdffff
+Parse file: DONE
+Enable configuration: DONE
+SRAM erase: DONE
+Loading: [=======                                           ] 13.40%
+Loading: [==============                                    ] 26.56%
+Loading: [====================                              ] 39.97%
+Loading: [===========================                       ] 53.61%
+Loading: [==================================                ] 67.02%
+Loading: [=========================================         ] 80.42%
+Loading: [================================================  ] 94.07%
+Loading: [==================================================] 100.00%
+
+Done
+Disable configuration: DONE
+PYTHONDONTWRITEBYTECODE=1 python3 ports/fpga/tools/protocol_host.py \
+		--port /dev/cu.usbserial-XXXX --out build/development/f7 --settle 2 silicon \
+		--detect-log build/development/f7/detect.log --bitstream build/development/f6/route-seed1-a.bit \
+		--image build/development/f6/image/model_image.bin --vectors build/development/f6/engine_vectors.txt \
+		--transcript build/development/f6/protocol_vectors.txt
+detect (build/development/f7/detect.log): idcode 0x41111043 lattice ECP5 LFE5U-25 irlength 8
+bitstream build/development/f6/route-seed1-a.bit: sha256 f29f1cf20d66ff6f9f52f695ccf9264c4934433dc41f096bf2beb3b97d3f2a23
+
+--- HELLO, first contact after configuration ---
+HELLO -> reply in 2.40 ms
+  HELLO_ACK field                observed                                                          expected           ok
+  major                        1                                                                 1                  yes
+  minor                        0                                                                 0                  yes
+  build id                     088b2d518138360c                                                  088b2d518138360c   yes
+  expected fingerprint         85a1925897161e9b                                                  85a1925897161e9b   yes
+  expected image length        27312                                                             27312              yes
+  expected image sha256        a0bca87164128dfa8f4a541fcc07c8330e91a5ef3efdd57439b46191e21a0e2b  a0bca87164128dfa8f4a541fcc07c8330e91a5ef3efdd57439b46191e21a0e2b yes
+  max chunk data               246                                                               246                yes
+  clock Hz                     50000000                                                          50000000           yes
+  baud                         115200                                                            115200             yes
+
+--- STATUS, after configuration ---
+STATUS -> reply in 1.48 ms
+  STATUS_REP field               observed
+  state                        0 IDLE
+  model loaded                 0
+  bytes received               0
+  image hash                   0000000000000000000000000000000000000000000000000000000000000000
+  token index                  0
+  run_id                       0x00000000
+  outcome                      0 EMPTY
+
+--- the model image over the wire ---
+image build/development/f6/image/model_image.bin: 27312 bytes, sha256 a0bca87164128dfa8f4a541fcc07c8330e91a5ef3efdd57439b46191e21a0e2b
+MODEL_BEGIN ACK in 4.41 ms
+MODEL_CHUNK: 112 chunks of at most 246 data bytes
+MODEL_END ACK in 1.39 ms
+load complete: 27312 bytes in 2.893 s (75.5 kbit/s payload)
+  per-chunk ACK latency, host round trip (write() to the ACK's first byte here):
+    min    3.232 ms   median   23.990 ms   max   24.742 ms
+  the same, less the nominal wire time of the chunk out and the ACK back:
+    min    0.093 ms   median    0.900 ms   max    1.392 ms
+    as 50 MHz cycles: min 4660  median 44984  max 69621
+  NOTE: this is a host-observed round trip through the FT231X and the
+  macOS driver's latency timer.  The F6 gate's chunk_ack_latency of
+  295-7731 cycles is measured on the device's own wire edges in
+  simulation (PROTOCOL.md section 1) and is a different quantity.
+
+--- STATUS, after the load ---
+STATUS -> reply in 2.19 ms
+  STATUS_REP field               observed
+  state                        2 READY
+  model loaded                 1
+  bytes received               27312
+  image hash                   a0bca87164128dfa8f4a541fcc07c8330e91a5ef3efdd57439b46191e21a0e2b
+  token index                  0
+  run_id                       0x00000000
+  outcome                      0 EMPTY
+
+--- the engine vectors over RUN ---
+build/development/f6/engine_vectors.txt: 1894 vectors, 9 of them RUN-drivable
+    lane      1380   not reachable over the wire: RUN drives a whole run_op, and PROTOCOL.md defines no message for this unit
+    quant      123   not reachable over the wire: RUN drives a whole run_op, and PROTOCOL.md defines no message for this unit
+    ln         118   not reachable over the wire: RUN drives a whole run_op, and PROTOCOL.md defines no message for this unit
+    matvec     117   not reachable over the wire: RUN drives a whole run_op, and PROTOCOL.md defines no message for this unit
+    attn        79   not reachable over the wire: RUN drives a whole run_op, and PROTOCOL.md defines no message for this unit
+    round       36   not reachable over the wire: RUN drives a whole run_op, and PROTOCOL.md defines no message for this unit
+    token       32   not reachable over the wire: RUN drives a whole run_op, and PROTOCOL.md defines no message for this unit
+    run          9
+  PASS run/op3_n8         op=0x23 w=8       674.7 ms  (timeout 2000 ms)  0x00000000000000e1 cycles=33553066
+  PASS run/op0_n16        op=0x20 w=16     1361.3 ms  (timeout 2936 ms)  0x0000000000003030 cycles=67762474
+  PASS run/op1_n16        op=0x21 w=16     1359.2 ms  (timeout 2936 ms)  0x0000000000008103 cycles=67775012
+  PASS run/op2_n16        op=0x22 w=16     1359.8 ms  (timeout 2936 ms)  0x000000000000a5a5 cycles=67774896
+  PASS run/op4_n8         op=0x24 w=8       675.6 ms  (timeout 2000 ms)  0x00000000000000ff cycles=33558330
+  PASS run/op3_n64        op=0x23 w=64     5465.4 ms  (timeout 11144 ms)  0x0000000000000000 cycles=273067592
+  PASS run/n0_shape       op=0x23 w=0         4.9 ms  (timeout 2000 ms)  ERR_BAD_WIDTH
+  PASS run/n65_shape      op=0x23 w=65        4.9 ms  (timeout 11315 ms)  ERR_BAD_WIDTH
+  PASS run/tok17_shape    op=0x11 w=8         5.0 ms  (timeout 2000 ms)  ERR_BAD_OP
+
+VECTORS=PASS drivable=9 pass=9 fail=0 skipped=1885
+
+  latency by width (wall time from the RUN's first wire byte to the
+  terminal response's first wire byte, host-observed):
+  width   n     min ms  median ms     max ms  timeout ms   sim cycles    sim ms
+      8   2      674.7      675.2      675.6        2000     33553066     671.1
+     16   3     1359.2     1359.8     1361.3        2936     67762474    1355.2
+     64   1     5465.4     5465.4     5465.4       11144    273067592    5461.4
+
+  device-reported cycles (RESULT's cycles field, PROTOCOL.md section 7):
+    run/op3_n8         cycles=    33553066  =   671.061 ms of device time; host measured     674.7 ms
+    run/op0_n16        cycles=    67762474  =  1355.249 ms of device time; host measured    1361.3 ms
+    run/op1_n16        cycles=    67775012  =  1355.500 ms of device time; host measured    1359.2 ms
+    run/op2_n16        cycles=    67774896  =  1355.498 ms of device time; host measured    1359.8 ms
+    run/op4_n8         cycles=    33558330  =   671.167 ms of device time; host measured     675.6 ms
+    run/op3_n64        cycles=   273067592  =  5461.352 ms of device time; host measured    5465.4 ms
+
+--- the protocol transcript, frame for frame ---
+build/development/f6/protocol_vectors.txt: 125 cases, 475 frames (header says cases=125 frames=475)
+  priming: RESET, to reach the transcript's assumed initial state
+
+REPLAY=PASS cases=125 replayed=122 pass=122 fail=0 skipped=3 frames=475 frames_ok=475 seconds=12.7
+  cases not replayable on hardware:
+    j/cycles_half_open: puts nothing on the wire; it asserts what its comment says and has no frames to replay
+    j/cycles_transport_excluded: puts nothing on the wire; it asserts what its comment says and has no frames to replay
+    j/replayed_not_a_measurement: puts nothing on the wire; it asserts what its comment says and has no frames to replay
+
+--- device cycles against the F6 gate's pinned spans ---
+    run/op3_n8         cycles=    33553066  = g/run_w8_add, pinned 33553066, bound [33553064, 33562424]
+    run/op0_n16        cycles=    67762474  = g/run_w16_and, pinned 67762474, bound [67762472, 67779106]
+    run/op1_n16        cycles=    67775012  no transcript run record with these operands; bounded, not pinned
+    run/op2_n16        cycles=    67774896  no transcript run record with these operands; bounded, not pinned
+    run/op4_n8         cycles=    33558330  no transcript run record with these operands; bounded, not pinned
+    run/op3_n64        cycles=   273067592  = g/run_w64_add, pinned 273067592, bound [273067590, 273071686]
+
+  tightest section 12 margin: 51.0% of the budget left at run/op3_n64 (5465.4 ms of 11144 ms)
+
+--- STATUS, after the transcript ---
+STATUS -> reply in 1.31 ms
+  STATUS_REP field               observed
+  state                        0 IDLE
+  model loaded                 0
+  bytes received               0
+  image hash                   0000000000000000000000000000000000000000000000000000000000000000
+  token index                  0
+  run_id                       0x00000000
+  outcome                      0 EMPTY
+
+--- RESET ---
+RESET -> reply in 1.61 ms
+  ACK seq=0x83 len=0
+
+--- HELLO, after the RESET ---
+HELLO -> reply in 1.66 ms
+  HELLO_ACK field                observed                                                          expected           ok
+  major                        1                                                                 1                  yes
+  minor                        0                                                                 0                  yes
+  build id                     088b2d518138360c                                                  088b2d518138360c   yes
+  expected fingerprint         85a1925897161e9b                                                  85a1925897161e9b   yes
+  expected image length        27312                                                             27312              yes
+  expected image sha256        a0bca87164128dfa8f4a541fcc07c8330e91a5ef3efdd57439b46191e21a0e2b  a0bca87164128dfa8f4a541fcc07c8330e91a5ef3efdd57439b46191e21a0e2b yes
+  max chunk data               246                                                               246                yes
+  clock Hz                     50000000                                                          50000000           yes
+  baud                         115200                                                            115200             yes
+
+checks=130 failures=0
+
+F7_SILICON=PASS device=LFE5U-25 bitstream=f29f1cf2 tool=ae2dd1d1c299 hello_ms=2.40 chunks=112 load_s=2.893 vectors=9/9 skipped=1885 replay=122/125 frames=475/475 cycles_w8=33553066 cycles_w16=67762474 cycles_w64=273067592 timeout_margin_min=51.0%
+transcript: build/development/f7/wire-silicon-20261222T021050.log

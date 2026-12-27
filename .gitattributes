@@ -1,0 +1,13 @@
+# By default, the tree is stored and checked out with LF endings.  Files here are
+# pinned by SHA-256 (ORACLE.sha256 and PINNED_INPUT_HASHES in
+# ports/fpga/tools/f2_gate.py), so a CRLF checkout on a Windows clone would
+# fail every hash it touches.
+* text=auto eol=lf
+
+# Preserve the original bytes of both single-weight runs, including CRLF.
+experiments/mutations/results/single.csv -text
+experiments/mutations/results/single-confirm.csv -text
+
+# Preserve the board logs byte for byte.  The loader's progress lines contain a
+# bare CR.
+ports/fpga/evidence/** -text
